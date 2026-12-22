@@ -32,20 +32,14 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
 
               const Text(
                 "Select Your Role",
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 8),
 
               const Text(
                 "Choose how you want to continue",
-                style: TextStyle(
-                  color: Colors.grey,
-                  fontSize: 15,
-                ),
+                style: TextStyle(color: Colors.grey, fontSize: 15),
               ),
 
               const SizedBox(height: 40),
@@ -95,10 +89,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                   ),
                   child: const Text(
                     "Continue",
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
+                    style: TextStyle(fontSize: 18, color: Colors.white),
                   ),
                 ),
               ),
@@ -131,9 +122,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
-            color: isSelected
-                ? const Color(0xFF1565C0)
-                : Colors.grey.shade300,
+            color: isSelected ? const Color(0xFF1565C0) : Colors.grey.shade300,
             width: isSelected ? 2 : 1,
           ),
           boxShadow: [
@@ -148,13 +137,8 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
           children: [
             CircleAvatar(
               radius: 28,
-              backgroundColor:
-                  const Color(0xFF1565C0).withOpacity(0.1),
-              child: Icon(
-                icon,
-                size: 30,
-                color: const Color(0xFF1565C0),
-              ),
+              backgroundColor: const Color(0xFF1565C0).withOpacity(0.1),
+              child: Icon(icon, size: 30, color: const Color(0xFF1565C0)),
             ),
 
             const SizedBox(width: 15),
@@ -173,22 +157,13 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
 
                   const SizedBox(height: 4),
 
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      color: Colors.grey.shade600,
-                    ),
-                  ),
+                  Text(subtitle, style: TextStyle(color: Colors.grey.shade600)),
                 ],
               ),
             ),
 
             if (isSelected)
-              const Icon(
-                Icons.check_circle,
-                color: Colors.green,
-                size: 28,
-              ),
+              const Icon(Icons.check_circle, color: Colors.green, size: 28),
           ],
         ),
       ),

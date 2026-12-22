@@ -30,11 +30,7 @@ class ResidentHeader extends StatelessWidget {
           CircleAvatar(
             radius: 32,
             backgroundColor: Colors.blue.shade100,
-            child: const Icon(
-              Icons.person,
-              size: 36,
-              color: Colors.blue,
-            ),
+            child: const Icon(Icons.person, size: 36, color: Colors.blue),
           ),
 
           const SizedBox(width: 16),
@@ -45,10 +41,7 @@ class ResidentHeader extends StatelessWidget {
               children: [
                 const Text(
                   "Welcome",
-                  style: TextStyle(
-                    color: Colors.grey,
-                    fontSize: 15,
-                  ),
+                  style: TextStyle(color: Colors.grey, fontSize: 15),
                 ),
 
                 const SizedBox(height: 4),

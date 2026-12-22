@@ -32,8 +32,7 @@ class AppRoutes {
   static const String visitorEntry = '/visitor-entry';
   static const String deliveryEntry = '/delivery-entry';
   static const String emergencyAlert = '/emergency-alert';
-  static const String residentVerification =
-      '/resident-verification';
+  static const String residentVerification = '/resident-verification';
 
   // Common
   static const String notifications = '/notifications';

@@ -22,15 +22,11 @@ class DashboardMenuCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(15),
           child: Column(
-            mainAxisAlignment:
-                MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(icon, size: 40),
               const SizedBox(height: 10),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-              ),
+              Text(title, textAlign: TextAlign.center),
             ],
           ),
         ),

@@ -11,27 +11,20 @@ import 'app_routes.dart';
 class AppPages {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
-
       // Splash Screen
       case AppRoutes.splash:
-        return MaterialPageRoute(
-          builder: (_) => const SplashScreen(),
-        );
+        return MaterialPageRoute(builder: (_) => const SplashScreen());
 
       // Role Selection
       case AppRoutes.roleSelection:
-        return MaterialPageRoute(
-          builder: (_) => const RoleSelectionScreen(),
-        );
+        return MaterialPageRoute(builder: (_) => const RoleSelectionScreen());
 
       // Login
       case AppRoutes.login:
         final role = settings.arguments as String;
 
         return MaterialPageRoute(
-          builder: (_) => LoginScreen(
-            selectedRole: role,
-          ),
+          builder: (_) => LoginScreen(selectedRole: role),
         );
 
       // Signup
@@ -39,17 +32,13 @@ class AppPages {
         final role = settings.arguments as String;
 
         return MaterialPageRoute(
-          builder: (_) => SignupScreen(
-            selectedRole: role,
-          ),
+          builder: (_) => SignupScreen(selectedRole: role),
         );
 
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(
-            appBar: AppBar(
-              title: const Text("Route Error"),
-            ),
+            appBar: AppBar(title: const Text("Route Error")),
             body: Center(
               child: Text(
                 "No route defined for ${settings.name}",

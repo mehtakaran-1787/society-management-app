@@ -9,10 +9,7 @@ import '../../services/auth_service.dart';
 class SignupScreen extends StatefulWidget {
   final String selectedRole;
 
-  const SignupScreen({
-    super.key,
-    required this.selectedRole,
-  });
+  const SignupScreen({super.key, required this.selectedRole});
 
   @override
   State<SignupScreen> createState() => _SignupScreenState();
@@ -29,17 +26,13 @@ class _SignupScreenState extends State<SignupScreen> {
   // COMMON FIELDS
   // =========================================================
 
-  final TextEditingController nameController =
-      TextEditingController();
+  final TextEditingController nameController = TextEditingController();
 
-  final TextEditingController emailController =
-      TextEditingController();
+  final TextEditingController emailController = TextEditingController();
 
-  final TextEditingController mobileController =
-      TextEditingController();
+  final TextEditingController mobileController = TextEditingController();
 
-  final TextEditingController passwordController =
-      TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   final TextEditingController confirmPasswordController =
       TextEditingController();
@@ -48,32 +41,29 @@ class _SignupScreenState extends State<SignupScreen> {
   // SOCIETY
   // =========================================================
 
-  final TextEditingController societyNameController =
-      TextEditingController();
+  final TextEditingController societyNameController = TextEditingController();
 
   // =========================================================
   // RESIDENT
   // =========================================================
 
-  final TextEditingController flatNoController =
-      TextEditingController();
+  final TextEditingController flatNoController = TextEditingController();
 
-  final TextEditingController wingController =
-      TextEditingController();
+  final TextEditingController wingController = TextEditingController();
+
+  final TextEditingController memberCountController = TextEditingController();
 
   // =========================================================
   // SECURITY GUARD
   // =========================================================
 
-  final TextEditingController employeeIdController =
-      TextEditingController();
+  final TextEditingController employeeIdController = TextEditingController();
 
   // =========================================================
   // ADMIN
   // =========================================================
 
-  final TextEditingController secretaryIdController =
-      TextEditingController();
+  final TextEditingController secretaryIdController = TextEditingController();
 
   // =========================================================
   // REGISTER USER
@@ -105,32 +95,31 @@ class _SignupScreenState extends State<SignupScreen> {
       societyName: societyNameController.text.trim(),
 
       // Admin
-      secretaryId:
-          widget.selectedRole == "Admin"
-              ? secretaryIdController.text.trim()
-              : null,
+      secretaryId: widget.selectedRole == "Admin"
+          ? secretaryIdController.text.trim()
+          : null,
 
       // Resident
-      flatNo:
-          widget.selectedRole == "Resident"
-              ? flatNoController.text.trim()
-              : null,
+      flatNo: widget.selectedRole == "Resident"
+          ? flatNoController.text.trim()
+          : null,
 
-      wing:
-          widget.selectedRole == "Resident"
-              ? wingController.text.trim()
-              : null,
+      wing: widget.selectedRole == "Resident"
+          ? wingController.text.trim()
+          : null,
+
+      memberCount: widget.selectedRole == "Resident"
+          ? int.parse(memberCountController.text.trim())
+          : 1,
 
       // Security Guard
-      employeeId:
-          widget.selectedRole == "Security Guard"
-              ? employeeIdController.text.trim()
-              : null,
+      employeeId: widget.selectedRole == "Security Guard"
+          ? employeeIdController.text.trim()
+          : null,
     );
 
     try {
-      final result =
-          await _authService.registerUser(user);
+      final result = await _authService.registerUser(user);
 
       if (!mounted) return;
 
@@ -141,9 +130,7 @@ class _SignupScreenState extends State<SignupScreen> {
       if (result == "Success") {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text(
-              "Registration Successful",
-            ),
+            content: Text("Registration Successful"),
             backgroundColor: Colors.green,
           ),
         );
@@ -151,10 +138,7 @@ class _SignupScreenState extends State<SignupScreen> {
         Navigator.pop(context);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(result),
-            backgroundColor: Colors.red,
-          ),
+          SnackBar(content: Text(result), backgroundColor: Colors.red),
         );
       }
     } catch (e) {
@@ -166,9 +150,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            "Registration failed: $e",
-          ),
+          content: Text("Registration failed: $e"),
           backgroundColor: Colors.red,
         ),
       );
@@ -191,6 +173,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
     flatNoController.dispose();
     wingController.dispose();
+    memberCountController.dispose();
 
     employeeIdController.dispose();
 
@@ -206,10 +189,7 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Sign Up"),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text("Sign Up"), centerTitle: true),
 
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -219,11 +199,9 @@ class _SignupScreenState extends State<SignupScreen> {
 
           child: Column(
             children: [
-
               // =================================================
               // TITLE
               // =================================================
-
               Text(
                 "Register as ${widget.selectedRole}",
                 textAlign: TextAlign.center,
@@ -238,15 +216,13 @@ class _SignupScreenState extends State<SignupScreen> {
               // =================================================
               // FULL NAME
               // =================================================
-
               CustomTextField(
                 hint: "Full Name",
                 icon: Icons.person,
                 controller: nameController,
 
                 validator: (value) {
-                  if (value == null ||
-                      value.trim().isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return "Name is required";
                   }
 
@@ -259,25 +235,20 @@ class _SignupScreenState extends State<SignupScreen> {
               // =================================================
               // EMAIL
               // =================================================
-
               CustomTextField(
                 hint: "Email",
                 icon: Icons.email,
                 controller: emailController,
-                keyboardType:
-                    TextInputType.emailAddress,
+                keyboardType: TextInputType.emailAddress,
 
                 validator: (value) {
-                  if (value == null ||
-                      value.trim().isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return "Email is required";
                   }
 
                   if (!RegExp(
                     r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                  ).hasMatch(
-                    value.trim(),
-                  )) {
+                  ).hasMatch(value.trim())) {
                     return "Enter valid email";
                   }
 
@@ -290,25 +261,18 @@ class _SignupScreenState extends State<SignupScreen> {
               // =================================================
               // MOBILE
               // =================================================
-
               CustomTextField(
                 hint: "Mobile Number",
                 icon: Icons.phone,
                 controller: mobileController,
-                keyboardType:
-                    TextInputType.phone,
+                keyboardType: TextInputType.phone,
 
                 validator: (value) {
-                  if (value == null ||
-                      value.trim().isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return "Mobile number required";
                   }
 
-                  if (!RegExp(
-                    r'^[0-9]{10}$',
-                  ).hasMatch(
-                    value.trim(),
-                  )) {
+                  if (!RegExp(r'^[0-9]{10}$').hasMatch(value.trim())) {
                     return "Enter valid 10 digit mobile number";
                   }
 
@@ -328,15 +292,13 @@ class _SignupScreenState extends State<SignupScreen> {
               // Security Guard
               //
               // =================================================
-
               CustomTextField(
                 hint: "Society Name",
                 icon: Icons.location_city,
                 controller: societyNameController,
 
                 validator: (value) {
-                  if (value == null ||
-                      value.trim().isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return "Society name is required";
                   }
 
@@ -349,18 +311,14 @@ class _SignupScreenState extends State<SignupScreen> {
               // =================================================
               // RESIDENT FIELDS
               // =================================================
-
-              if (widget.selectedRole ==
-                  "Resident") ...[
-
+              if (widget.selectedRole == "Resident") ...[
                 CustomTextField(
                   hint: "Flat Number",
                   icon: Icons.home,
                   controller: flatNoController,
 
                   validator: (value) {
-                    if (value == null ||
-                        value.trim().isEmpty) {
+                    if (value == null || value.trim().isEmpty) {
                       return "Flat number required";
                     }
 
@@ -376,11 +334,26 @@ class _SignupScreenState extends State<SignupScreen> {
                   controller: wingController,
 
                   validator: (value) {
-                    if (value == null ||
-                        value.trim().isEmpty) {
+                    if (value == null || value.trim().isEmpty) {
                       return "Wing required";
                     }
 
+                    return null;
+                  },
+                ),
+
+                const SizedBox(height: 15),
+
+                CustomTextField(
+                  hint: "Total Number of Members",
+                  icon: Icons.people_outline,
+                  controller: memberCountController,
+                  keyboardType: TextInputType.number,
+                  validator: (value) {
+                    final memberCount = int.tryParse(value?.trim() ?? '');
+                    if (memberCount == null || memberCount < 1) {
+                      return "Enter at least 1 member";
+                    }
                     return null;
                   },
                 ),
@@ -391,18 +364,14 @@ class _SignupScreenState extends State<SignupScreen> {
               // =================================================
               // SECURITY GUARD FIELDS
               // =================================================
-
-              if (widget.selectedRole ==
-                  "Security Guard") ...[
-
+              if (widget.selectedRole == "Security Guard") ...[
                 CustomTextField(
                   hint: "Employee ID",
                   icon: Icons.badge,
                   controller: employeeIdController,
 
                   validator: (value) {
-                    if (value == null ||
-                        value.trim().isEmpty) {
+                    if (value == null || value.trim().isEmpty) {
                       return "Employee ID required";
                     }
 
@@ -416,20 +385,14 @@ class _SignupScreenState extends State<SignupScreen> {
               // =================================================
               // ADMIN FIELDS
               // =================================================
-
-              if (widget.selectedRole ==
-                  "Admin") ...[
-
+              if (widget.selectedRole == "Admin") ...[
                 CustomTextField(
                   hint: "Secretary ID",
-                  icon:
-                      Icons.admin_panel_settings,
-                  controller:
-                      secretaryIdController,
+                  icon: Icons.admin_panel_settings,
+                  controller: secretaryIdController,
 
                   validator: (value) {
-                    if (value == null ||
-                        value.trim().isEmpty) {
+                    if (value == null || value.trim().isEmpty) {
                       return "Secretary ID required";
                     }
 
@@ -443,7 +406,6 @@ class _SignupScreenState extends State<SignupScreen> {
               // =================================================
               // PASSWORD
               // =================================================
-
               CustomTextField(
                 hint: "Password",
                 icon: Icons.lock,
@@ -451,8 +413,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 obscureText: true,
 
                 validator: (value) {
-                  if (value == null ||
-                      value.isEmpty) {
+                  if (value == null || value.isEmpty) {
                     return "Password required";
                   }
 
@@ -469,22 +430,18 @@ class _SignupScreenState extends State<SignupScreen> {
               // =================================================
               // CONFIRM PASSWORD
               // =================================================
-
               CustomTextField(
                 hint: "Confirm Password",
                 icon: Icons.lock_outline,
-                controller:
-                    confirmPasswordController,
+                controller: confirmPasswordController,
                 obscureText: true,
 
                 validator: (value) {
-                  if (value == null ||
-                      value.isEmpty) {
+                  if (value == null || value.isEmpty) {
                     return "Confirm password";
                   }
 
-                  if (value !=
-                      passwordController.text) {
+                  if (value != passwordController.text) {
                     return "Passwords do not match";
                   }
 
@@ -497,7 +454,6 @@ class _SignupScreenState extends State<SignupScreen> {
               // =================================================
               // REGISTER BUTTON
               // =================================================
-
               isLoading
                   ? const CircularProgressIndicator()
                   : CustomButton(

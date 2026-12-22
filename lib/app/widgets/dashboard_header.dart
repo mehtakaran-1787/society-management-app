@@ -1,77 +1,113 @@
 import 'package:flutter/material.dart';
 
-class DashboardHeader extends StatelessWidget {
+import 'user_avatar.dart';
+import '../../models/user_model.dart';
 
+class DashboardHeader extends StatelessWidget {
   final String societyName;
-  final String secretaryName;
+  final UserModel user;
 
   const DashboardHeader({
     super.key,
     required this.societyName,
-    required this.secretaryName,
+    required this.user,
   });
 
   @override
   Widget build(BuildContext context) {
-
-    return Card(
-
-      elevation: 3,
-
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15),
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1565C0),
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF1565C0).withValues(alpha: 0.18),
+            blurRadius: 12,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
-
-      child: Container(
-
-        width: double.infinity,
-        padding: const EdgeInsets.all(20),
-
-        child: Column(
-
-          crossAxisAlignment: CrossAxisAlignment.start,
-
-          children: [
-
-            Text(
-              societyName,
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
+      child: Stack(
+        children: [
+          Positioned(
+            right: 0,
+            top: 0,
+            bottom: 0,
+            child: IgnorePointer(
+              child: Icon(
+                Icons.apartment_rounded,
+                size: 84,
+                color: Colors.white.withValues(alpha: 0.14),
               ),
             ),
-
-            const SizedBox(height: 18),
-
-            const Text(
-              "Welcome,",
-              style: TextStyle(
-                fontSize: 18,
+          ),
+          Row(
+            children: [
+              Container(
+                width: 70,
+                height: 70,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white,
+                  border: Border.all(color: Colors.white, width: 2),
+                ),
+                child: UserAvatar(
+                  user: user,
+                  radius: 33,
+                  backgroundColor: Colors.white,
+                  foregroundColor: const Color(0xFF1565C0),
+                ),
               ),
-            ),
-
-            const SizedBox(height: 5),
-
-            Text(
-              secretaryName,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.blue,
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Welcome,',
+                      style: TextStyle(color: Colors.white, fontSize: 15),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      user.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 21,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 7),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.apartment_outlined,
+                          size: 16,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(width: 5),
+                        Expanded(
+                          child: Text(
+                            societyName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-
-            const SizedBox(height: 8),
-
-            const Text(
-              "Have a Nice Day!",
-              style: TextStyle(
-                color: Colors.grey,
-                fontSize: 16,
-              ),
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
   }

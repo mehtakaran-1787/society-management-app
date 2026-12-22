@@ -15,9 +15,11 @@ class UserModel {
   // Resident Fields
   String? flatNo;
   String? wing;
+  int memberCount;
 
   // Security Guard Fields
   String? employeeId;
+  String? profileImagePath;
 
   UserModel({
     this.id,
@@ -30,7 +32,9 @@ class UserModel {
     this.secretaryId,
     this.flatNo,
     this.wing,
+    this.memberCount = 1,
     this.employeeId,
+    this.profileImagePath,
   });
 
   Map<String, dynamic> toMap() {
@@ -45,7 +49,9 @@ class UserModel {
       'secretaryId': secretaryId,
       'flatNo': flatNo,
       'wing': wing,
+      'memberCount': memberCount,
       'employeeId': employeeId,
+      'profileImagePath': profileImagePath,
     };
   }
 
@@ -61,7 +67,9 @@ class UserModel {
       secretaryId: map['secretaryId'],
       flatNo: map['flatNo'],
       wing: map['wing'],
+      memberCount: (map['memberCount'] as num?)?.toInt() ?? 1,
       employeeId: map['employeeId'],
+      profileImagePath: map['profileImagePath'],
     );
   }
 }

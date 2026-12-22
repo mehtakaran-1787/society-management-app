@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/widgets/custom_button.dart';
 import '../../app/widgets/custom_textfield.dart';
+import '../../app/widgets/session_exit_handler.dart';
 
 import '../../models/user_model.dart';
 import '../../services/auth_service.dart';
@@ -10,15 +11,13 @@ import '../admin/admin_dashboard.dart';
 import '../resident/resident_dashboard.dart';
 import '../security/security_dashboard.dart';
 
+import 'forgot_password_screen.dart';
 import 'signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   final String selectedRole;
 
-  const LoginScreen({
-    super.key,
-    required this.selectedRole,
-  });
+  const LoginScreen({super.key, required this.selectedRole});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -29,11 +28,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   final AuthService _authService = AuthService();
 
-  final TextEditingController emailController =
-      TextEditingController();
+  final TextEditingController emailController = TextEditingController();
 
-  final TextEditingController passwordController =
-      TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   bool isLoading = false;
 
@@ -46,31 +43,42 @@ class _LoginScreenState extends State<LoginScreen> {
       isLoading = true;
     });
 
-    UserModel? user = await _authService.loginUser(
-      email: emailController.text.trim(),
-      password: passwordController.text.trim(),
-      role: widget.selectedRole,
-    );
+    UserModel? user;
+    try {
+      user = await _authService.loginUser(
+        email: emailController.text.trim(),
+        password: passwordController.text.trim(),
+        role: widget.selectedRole,
+      );
+    } catch (error) {
+      if (!mounted) return;
 
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Login failed: $error")));
+      return;
+    }
+
+    if (!mounted) return;
     setState(() {
       isLoading = false;
     });
 
-    if (!mounted) return;
-
-    if (user != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Login Successful"),
-        ),
-      );
+    final authenticatedUser = user;
+    if (authenticatedUser != null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Login Successful")));
 
       if (widget.selectedRole == "Admin") {
         Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(
-            builder: (_) => AdminDashboard(
-              user: user,
+            builder: (_) => SessionExitHandler(
+              child: AdminDashboard(user: authenticatedUser),
             ),
           ),
           (route) => false,
@@ -79,8 +87,8 @@ class _LoginScreenState extends State<LoginScreen> {
         Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(
-            builder: (_) => ResidentDashboard(
-              user: user,
+            builder: (_) => SessionExitHandler(
+              child: ResidentDashboard(user: authenticatedUser),
             ),
           ),
           (route) => false,
@@ -89,8 +97,8 @@ class _LoginScreenState extends State<LoginScreen> {
         Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(
-            builder: (_) => SecurityDashboard(
-              user: user,
+            builder: (_) => SessionExitHandler(
+              child: SecurityDashboard(user: authenticatedUser),
             ),
           ),
           (route) => false,
@@ -98,11 +106,7 @@ class _LoginScreenState extends State<LoginScreen> {
       }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            "Invalid Email, Password or Role",
-          ),
-        ),
+        const SnackBar(content: Text("Invalid Email, Password or Role")),
       );
     }
   }
@@ -117,10 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Login"),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text("Login"), centerTitle: true),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(
@@ -135,8 +136,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   widget.selectedRole == "Admin"
                       ? Icons.admin_panel_settings
                       : widget.selectedRole == "Resident"
-                          ? Icons.home
-                          : Icons.security,
+                      ? Icons.home
+                      : Icons.security,
                   size: 45,
                 ),
               ),
@@ -159,8 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
                 validator: (value) {
-                  if (value == null ||
-                      value.trim().isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return "Email is required";
                   }
 
@@ -182,8 +182,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: passwordController,
                 obscureText: true,
                 validator: (value) {
-                  if (value == null ||
-                      value.trim().isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return "Password is required";
                   }
 
@@ -199,10 +198,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               isLoading
                   ? const CircularProgressIndicator()
-                  : CustomButton(
-                      text: "Login",
-                      onPressed: loginUser,
-                    ),
+                  : CustomButton(text: "Login", onPressed: loginUser),
 
               const SizedBox(height: 15),
 
@@ -211,15 +207,24 @@ class _LoginScreenState extends State<LoginScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => SignupScreen(
-                        selectedRole: widget.selectedRole,
-                      ),
+                      builder: (_) =>
+                          SignupScreen(selectedRole: widget.selectedRole),
                     ),
                   );
                 },
-                child: const Text(
-                  "Don't have an account? Sign Up",
-                ),
+                child: const Text("Don't have an account? Sign Up"),
+              ),
+
+              TextButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const ForgotPasswordScreen(),
+                    ),
+                  );
+                },
+                child: const Text("Forgot Password ?"),
               ),
             ],
           ),

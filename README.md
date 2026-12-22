@@ -2,6 +2,10 @@
 
 A new Flutter project.
 
+## Deployment
+
+View the [deployment diagram (SVG)](./docs/deployment-diagram.svg) directly in a browser, or use the [PlantUML source](./docs/deployment-diagram.puml). The diagram shows the Android/iOS app, device-local storage, and native OS integrations. The current project has no configured application server or cloud database.
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
